@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import type { Database } from '@/lib/supabase/types';
 
 function valueOrNull(formData: FormData, key: string) {
   const value = formData.get(key)?.toString().trim();
@@ -26,14 +27,16 @@ export async function updateFicha(formData: FormData) {
     return;
   }
 
+  const payload = {
+    nome,
+    especie: valueOrNull(formData, 'especie'),
+    organizacao: valueOrNull(formData, 'organizacao'),
+    dimensao: valueOrNull(formData, 'dimensao')
+  } satisfies Database['public']['Tables']['fichas']['Update'];
+
   const { error } = await supabase
     .from('fichas')
-    .update({
-      nome,
-      especie: valueOrNull(formData, 'especie'),
-      organizacao: valueOrNull(formData, 'organizacao'),
-      dimensao: valueOrNull(formData, 'dimensao')
-    })
+    .update(payload as never)
     .eq('id', id)
     .eq('user_id', user.id);
 

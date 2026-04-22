@@ -20,17 +20,29 @@ export function EditFichaForm({ ficha }: { ficha: Ficha }) {
 
       <div>
         <label className="mb-1 block text-sm text-slate-300">Espécie</label>
-        <input name="especie" defaultValue={ficha.especie ?? ''} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100" />
+        <input
+          name="especie"
+          defaultValue={ficha.especie ?? ''}
+          className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100"
+        />
       </div>
 
       <div>
         <label className="mb-1 block text-sm text-slate-300">Organização</label>
-        <input name="organizacao" defaultValue={ficha.organizacao ?? ''} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100" />
+        <input
+          name="organizacao"
+          defaultValue={ficha.organizacao ?? ''}
+          className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100"
+        />
       </div>
 
       <div>
         <label className="mb-1 block text-sm text-slate-300">Dimensão</label>
-        <input name="dimensao" defaultValue={ficha.dimensao ?? ''} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100" />
+        <input
+          name="dimensao"
+          defaultValue={ficha.dimensao ?? ''}
+          className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100"
+        />
       </div>
 
       <div className="flex justify-end">
