@@ -3,15 +3,11 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import type { Database } from '@/lib/supabase/types';
+import { defaultFichaData } from '@/lib/defaults/ficha';
 
-function valueOrNull(formData: FormData, key: string) {
-  const value = formData.get(key)?.toString().trim();
-  return value ? value : null;
-}
-
-export async function createFicha(formData: FormData) {
+export async function createFicha() {
   const supabase = await createClient();
+
   const {
     data: { user }
   } = await supabase.auth.getUser();
@@ -20,31 +16,36 @@ export async function createFicha(formData: FormData) {
     redirect('/');
   }
 
-  const nome = formData.get('nome')?.toString().trim();
+  const { data, error } = await supabase
+    .from('fichas')
+    .insert({
+      user_id: user.id,
+      nome: 'Nova Ficha',
+      especie: null,
+      organizacao: null,
+      dimensao: null,
 
-  if (!nome) {
-    return;
-  }
+      pontos_totais: 0,
+      tipos_poder: [],
 
-  const payload = {
-    user_id: user.id,
-    nome,
-    especie: valueOrNull(formData, 'especie'),
-    organizacao: valueOrNull(formData, 'organizacao'),
-    dimensao: valueOrNull(formData, 'dimensao')
-  } satisfies Database['public']['Tables']['fichas']['Insert'];
-
-  const { error } = await supabase.from('fichas').insert(payload as never);
+      data: defaultFichaData,
+      updated_at: new Date().toISOString()
+    })
+    .select()
+    .single();
 
   if (error) {
+    console.error(error);
     throw new Error(error.message);
   }
 
   revalidatePath('/dashboard');
+  redirect(`/fichas/${data.id}`);
 }
 
 export async function deleteFicha(formData: FormData) {
   const supabase = await createClient();
+
   const {
     data: { user }
   } = await supabase.auth.getUser();
